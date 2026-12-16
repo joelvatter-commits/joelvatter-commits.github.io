@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>joel@vatter.fi — portfolio</title>
+<meta name="description" content="Joel-Erik Vatter — builder-operator. Construction, facility operations, Linux, automation. Open to new challenges anywhere, anytime.">
+<style>
+:root{--bg:#020604;--panel:rgba(4,18,10,.82);--line:#123524;--txt:#c9f5d8;--dim:#6fae86;
+--acc:#00ff41;--acc2:#ffb000;--mono:ui-monospace,'Cascadia Code','JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:var(--mono);line-height:1.65;overflow-x:hidden;min-height:100vh}
+#rain{position:fixed;inset:0;z-index:0;opacity:.34}
+.scan{position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.vig{position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.66))}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 20px 90px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:13px 18px;
+background:rgba(2,6,4,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px}
+nav .logo{color:var(--acc);font-weight:800;margin-right:auto;text-decoration:none;text-shadow:0 0 12px rgba(0,255,65,.6)}
+nav a.tab{color:var(--dim);text-decoration:none;padding:6px 11px}
+nav a.tab:hover{color:var(--acc)}
+nav a.tab.on{color:#021207;background:var(--acc);font-weight:700;box-shadow:0 0 16px rgba(0,255,65,.55)}
+.langs{display:flex;gap:2px;margin-left:10px;border:1px solid var(--line)}
+.langs button{background:none;border:0;color:var(--dim);font-family:var(--mono);font-size:12px;padding:6px 10px;cursor:pointer}
+.langs button.on{background:var(--acc);color:#021207;font-weight:700}
+.page{display:none}.page.on{display:block}
+section{padding:54px 0 6px}
+h2{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:24px;text-shadow:0 0 14px rgba(0,255,65,.55)}
+h2::before{content:'> '}
+.hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center}
+.chip{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--panel);
+padding:6px 14px;font-size:12px;letter-spacing:.12em;width:fit-content;margin-bottom:28px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(40px,8.5vw,84px);font-weight:900;line-height:1;text-transform:uppercase}
+h1 .glow{color:var(--acc);text-shadow:0 0 30px rgba(0,255,65,.55)}
+.sub{font-size:clamp(15px,2.8vw,20px);color:var(--dim);margin:24px 0 6px;max-width:740px;min-height:64px}
+.sub b{color:var(--txt)} .sub .hl{color:var(--acc)}
+.term{margin-top:32px;background:rgba(0,4,2,.94);border:1px solid var(--line);max-width:780px;box-shadow:0 0 44px rgba(0,255,65,.12)}
+.term-bar{padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+.term-body{padding:18px 20px;font-size:13.5px;min-height:172px;white-space:pre-wrap}
+.term-body .p{color:var(--acc)} .term-body .o{color:var(--dim)} .term-body .w{color:var(--acc2)}
+.cursor{display:inline-block;width:9px;height:15px;background:var(--acc);vertical-align:-2px;animation:pulse .9s steps(1) infinite}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{border:1px solid var(--acc);color:var(--acc);padding:12px 22px;text-decoration:none;font-size:14px;transition:.2s;background:rgba(0,255,65,.05)}
+.btn:hover{background:var(--acc);color:#021207;box-shadow:0 0 26px rgba(0,255,65,.55)}
+.btn.ghost{border-color:var(--line);color:var(--dim)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent;box-shadow:none}
+.tele{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.hud{position:relative;background:var(--panel);border:1px solid var(--line);padding:20px}
+.hud::before,.hud::after{content:'';position:absolute;width:16px;height:16px;border:2px solid var(--acc)}
+.hud::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.hud::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.tele .k{font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.tele .v{font-size:26px;font-weight:800;margin-top:4px;color:var(--acc)}
+.tele .v small{font-size:12px;color:var(--dim);font-weight:400}
+.about p{color:var(--dim);margin-bottom:16px;font-size:15.5px;max-width:780px;min-height:26px}
+.about p b{color:var(--txt)}
+.tl{position:relative;margin-left:8px;padding-left:32px;border-left:1px dashed var(--line)}
+.job{position:relative;padding-bottom:34px;opacity:0;transform:translateX(-16px);transition:.6s}
+.job.vis{opacity:1;transform:none}
+.job::before{content:'';position:absolute;left:-39px;top:5px;width:12px;height:12px;background:var(--bg);
+border:2px solid var(--acc);transform:rotate(45deg);box-shadow:0 0 12px rgba(0,255,65,.6)}
+.job .when{font-size:12px;color:var(--acc2);letter-spacing:.14em}
+.job h3{font-size:18px;margin:3px 0}
+.job .org{color:var(--acc);font-size:13.5px;margin-bottom:8px;opacity:.85}
+.job p{color:var(--dim);font-size:14.5px;max-width:700px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);padding:22px;text-decoration:none;color:var(--txt);transition:.22s;overflow:hidden}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(0,255,65,.14),transparent 46%);opacity:0;transition:.22s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card:hover::after{opacity:1}
+.card .no{font-size:11px;color:var(--acc);letter-spacing:.22em}
+.card h3{font-size:17px;margin:8px 0}
+.card p{color:var(--dim);font-size:14px}
+.card .tag{display:inline-block;margin-top:15px;font-size:11px;color:var(--acc2);border:1px solid var(--line);padding:3px 10px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{border:1px solid var(--line);background:var(--panel);padding:8px 14px;font-size:13px;color:var(--dim);transition:.18s;cursor:default}
+.skills span:hover{color:#021207;background:var(--acc);transform:translateY(-3px);font-weight:700}
+.langgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+.lang .bar{height:6px;background:#0a2415;margin-top:10px;overflow:hidden}
+.lang .fill{height:100%;background:linear-gradient(90deg,#00802a,var(--acc));width:0;transition:width 1.3s ease;box-shadow:0 0 12px rgba(0,255,65,.6)}
+.lang small{color:var(--dim)}
+.big{font-size:clamp(28px,6vw,52px);font-weight:900;text-transform:uppercase;line-height:1.12}
+.big .hl{color:var(--acc);text-shadow:0 0 24px rgba(0,255,65,.6)}
+footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:70px;padding:28px 20px 42px;
+color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:980px;margin-inline:auto}
+footer a{color:var(--acc);text-decoration:none}
+.reveal{opacity:0;transform:translateY(24px);transition:.75s}
+.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.job{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><div class="vig"></div><div class="scan"></div>
+<nav>
+  <a class="logo" href="#/home">joel@vatter.fi:~$</a>
+  <a class="tab" data-p="home" href="#/home">~/home</a>
+  <a class="tab" data-p="about" href="#/about">~/about</a>
+  <a class="tab" data-p="experience" href="#/experience">~/experience</a>
+  <a class="tab" data-p="projects" href="#/projects">~/projects</a>
+  <a class="tab" data-p="skills" href="#/skills">~/skills</a>
+  <a class="tab" data-p="offline" href="#/offline">~/offline</a>
+  <a class="tab" data-p="contact" href="#/contact">~/contact</a>
+  <span class="langs">
+    <button data-lang="en">EN</button><button data-lang="fi">FI</button><button data-lang="et">ET</button>
+  </span>
+</nav>
+<main>
+<div class="page" id="page-home">
+  <header class="hero">
+    <div class="chip"><span class="dot"></span> <span data-i="online"></span> · HELSINKI · <span id="clock">--:--:--</span> EET</div>
+    <h1>JOEL-ERIK<br><span class="glow">VATTER</span></h1>
+    <p class="sub" data-type="sub"></p>
+    <div class="term"><div class="term-bar">▚ joel@vatter.fi — /bin/challenge</div><div class="term-body" id="term"></div></div>
+    <div class="cta">
+      <a class="btn" href="#/projects" data-i="cta_projects"></a>
+      <a class="btn ghost" href="#/about" data-i="cta_who"></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/joel-erik-vatter/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+    </div>
+  </header>
+  <section class="reveal"><h2 data-i="telemetry"></h2>
+    <div class="tele">
+      <div class="hud"><div class="k" data-i="t_ects"></div><div class="v"><span data-count="51">0</span> <small>GPA 3.9</small></div></div>
+      <div class="hud"><div class="k" data-i="t_degree"></div><div class="v">2027 →</div></div>
+      <div class="hud"><div class="k" data-i="t_langs"></div><div class="v"><span data-count="4">0</span></div></div>
+      <div class="hud"><div class="k" data-i="t_clear"></div><div class="v">SUPO ✓</div></div>
+      <div class="hud"><div class="k" data-i="t_mode"></div><div class="v">24/7</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-about"><section>
+  <h2 data-i="h_about"></h2>
+  <div class="about">
+    <p data-type="about1"></p><p data-type="about2"></p><p data-type="about3"></p><p data-type="about4"></p>
+  </div>
+</section></div>
+
+<div class="page" id="page-experience"><section>
+  <h2 data-i="h_exp"></h2>
+  <div class="tl" id="jobs"></div>
+</section></div>
+
+<div class="page" id="page-projects"><section>
+  <h2 data-i="h_proj"></h2>
+  <div class="cards" id="cards"></div>
+</section></div>
+
+<div class="page" id="page-skills"><section>
+  <h2 data-i="h_skills"></h2>
+  <div class="skills" id="skilltags"></div>
+  <h2 style="margin-top:50px" data-i="h_langs"></h2>
+  <div class="langgrid" id="langgrid"></div>
+</section></div>
+
+<div class="page" id="page-offline"><section>
+  <h2 data-i="h_offline"></h2>
+  <p style="color:var(--dim);max-width:720px;margin-bottom:28px" data-type="offline_intro"></p>
+  <div class="cards" id="offcards"></div>
+</section></div>
+
+<div class="page" id="page-contact"><section>
+  <h2 data-i="h_contact"></h2>
+  <p class="big" data-i="contact_big"></p>
+  <p style="color:var(--dim);max-width:640px;margin-top:20px" data-type="contact_txt"></p>
+  <div class="cta">
+    <a class="btn" href="https://www.linkedin.com/in/joel-erik-vatter/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+    <a class="btn ghost" href="https://github.com/joelvatter-commits" target="_blank" rel="noopener">GITHUB ↗</a>
+  </div>
+</section></div>
+</main>
+<footer>
+  <span>© <span id="yr"></span> JOEL-ERIK VATTER · VATTER.FI</span>
+  <span data-i="foot"></span>
+</footer>
+
+<script>
+const T={
+en:{online:"ONLINE",sub:"I build systems — <b>construction sites, facility operations, Linux servers, automation</b>. Two decades of making complex things work in the physical world, now rewiring into IT. <span class='hl'>Open to new challenges. Anywhere. Anytime.</span>",
+cta_projects:"ENTER PROJECTS →",cta_who:"WHO AM I?",telemetry:"Telemetry",t_ects:"ECTS completed",t_degree:"Degree programme",t_langs:"Languages",t_clear:"Security clearance",t_mode:"Challenge mode",
+h_about:"About // character sheet",
+about1:"Class: <b>builder-operator</b>. Origin: Estonia. Base: Helsinki. I spent years where infrastructure is physical and unforgiving — <b>construction site supervision</b> and <b>technical property management</b> across Finland and Estonia, including critical facility projects such as a Finnish pharmaceutical laboratory, with a passed <b>Supo basic security clearance</b>.",
+about2:"Then I did what I always do with a system I don't fully understand yet: I took it apart. <b>Information technology at Haaga-Helia</b> — open UAS path studies completed with 51 ECTS and a 3.9 GPA, basic internship done, and from <b>spring 2027 a full Tradenomi (AMK) degree programme</b> in tietojenkäsittely at Pasila campus. Cloud, networking, Linux servers and Python are next. Azure fundamentals already cleared at Kajaani UAS.",
+about3:"My early electrical training means I am <b>comfortable around electrical systems and read technical and electrical drawings</b> fluently. Not a licensed electrician, not looking to be one — but I speak the language of the people who are.",
+about4:"What I'm looking for is not a specific box. It's the next hard problem with good people around it — <b>anywhere, anytime</b>. If it involves systems, infrastructure, operations or building something that didn't exist yesterday, I'm interested.",
+h_exp:"Experience // mission log",h_proj:"Projects // deployed units",h_skills:"Skills // loadout",h_langs:"Languages // comms channels",
+h_offline:"Offline mode // the human",offline_intro:"Systems run better when the operator recharges. This is where the charge comes from.",
+h_contact:"Contact // open channel",contact_big:"Got a hard<br>problem? <span class='hl'>Send it.</span>",
+contact_txt:"New challenges welcome — systems, infrastructure, operations, building things. Anywhere, anytime. Fastest route is LinkedIn; code lives on GitHub.",
+foot:"HAND-BUILT · NO TEMPLATE · <a href='#/home'>RESPAWN ↑</a>",
+term:[["$ whoami","joel-erik vatter — builder-operator, helsinki"],["$ cat /etc/mission","open to new challenges. anywhere. anytime."],["$ systemctl status career","● active (upgrading) — degree programme starts 2027"],["$ ./deploy --fear=none --coffee=black","ready when you are."]],
+jobs:[["2025 — PRESENT","Linux & Python Infrastructure Projects","TurvaVärav / independent · Helsinki","Deploy and maintain Ubuntu cloud servers: SSH hardening, firewall rules, service monitoring. Python automation, PostgreSQL backends, webhook APIs, Git-based releases. Founder of TurvaVärav."],
+["2022 — 2025","Työnjohtaja (Site Supervisor)","Jussike Oy · Finland","Led daily operations of technical teams on construction and critical facility sites. Coordinated resources, schedules and subcontractors under strict safety compliance."],
+["2019 — 2020","Technical Coordinator / Site Supervisor","VatterTMI · Finland","Technical tasks, resource planning and on-site coordination, including subcontractor work on critical facility projects. Smooth execution under tight deadlines."],
+["2012 — 2016","Area Manager, Technical Maintenance","Hoolekandeteenused AS · Estonia","Technical maintenance of ~7,000 m² across six locations: contractors, maintenance schedules, technical documentation, operational reliability and safety."],
+["2026 — 2028","Tradenomi (AMK), Business Information Technology","Haaga-Helia UAS · Pasila campus","Open UAS path completed 2026 (51 ECTS, GPA 3.9); degree programme from spring 2027. Cloud, networking, Linux servers, Python, cybersecurity — planned completion spring 2028."]],
+cards:[["UNIT-01","Telegram AI Bot","Personal assistant bot with calendar integration and file-based memory. Security-reviewed and hardened with a user allowlist, secret rotation and safe error handling.","Python · APIs · Security"],
+["UNIT-02","API Test Automation","Automated REST API testing framework with Python and Requests, built for reliability and CI/CD integration.","Python · QA · CI/CD"],
+["UNIT-03","Python Security Tools","Toolkit for scanning and analysing web application vulnerabilities — built to learn how attacks actually work.","Python · Cybersecurity"],
+["UNIT-04","Home Server Lab","Self-hosted Linux services at home: the test range where new tools prove themselves before touching production.","Linux · Networking"],
+["UNIT-05","vatter.fi","This site. Hand-built matrix portfolio: hash-routed subpages, number rain, typing content, three languages. No template, no framework.","HTML · CSS · JS"],
+["UNIT-06","Web Scraper & Automation","Automated e-commerce product scraper with Python and BeautifulSoup, plus currency and data pipeline automations.","Python · Data"]],
+skills:["Linux (Ubuntu/Debian)","Bash & SSH","Python","Git","TCP/IP & DNS","Azure fundamentals","Hardware troubleshooting","Structured cabling","Technical drawing reading","Facility operations","Site supervision","Subcontractor coordination","Safety compliance","Access control","PostgreSQL","REST APIs","Automation","Project coordination","Documentation","Calm under pressure"],
+langnames:[["Estonian","native",100],["Finnish","professional working",85],["Russian","professional working",80],["English","working, upgrading",60]],
+off:[["CH-01","🎸 Rock & Metal","Music from rock upwards — old-school metal at the core: Ozzy Osbourne, Dio, Accept. The louder the riff, the clearer the head.","soundtrack of the build"],
+["CH-02","🤘 Festivals","Masters of Rock, Kilkim Žaibu and wherever the amps are stacked high. Mud, guitars and ten thousand people singing the same line.","annual pilgrimage"],
+["CH-03","✈️ Travel","Thailand, Malaysia, Spain, Norway — and a list that keeps growing. New places are just systems you haven't mapped yet.","map still loading"],
+["CH-04","🌲 Nature & Cycling","Forest trails and long rides. No notifications, no dashboards — just legs, lungs and the next hill.","analog mode"],
+["CH-05","🎬 Film","Action and thrillers with teeth. Pulp Fiction stays on the all-time list — dark humour included, obviously.","dark humour: enabled"],
+["CH-06","🛠️ Build It Myself","Home server, bots, automation, this website. If it can be built, buying it ready-made feels like cheating.","default setting"]]},
+fi:{online:"ONLINE",sub:"Rakennan järjestelmiä — <b>rakennustyömaita, kiinteistöjen käyttöä, Linux-palvelimia, automaatiota</b>. Kaksi vuosikymmentä monimutkaisten asioiden toimimaan saamista fyysisessä maailmassa, nyt kytken itseni IT:hen. <span class='hl'>Avoin uusille haasteille. Missä vain. Milloin vain.</span>",
+cta_projects:"PROJEKTEIHIN →",cta_who:"KUKA OLEN?",telemetry:"Telemetria",t_ects:"Opintopisteitä tehty",t_degree:"Tutkinto-ohjelma",t_langs:"Kielet",t_clear:"Turvallisuusselvitys",t_mode:"Haastetila",
+h_about:"Tietoa // hahmolomake",
+about1:"Luokka: <b>rakentaja-operaattori</b>. Alkuperä: Viro. Tukikohta: Helsinki. Vuosia siellä, missä infrastruktuuri on fyysistä ja armotonta — <b>rakennustyömaiden työnjohtoa</b> ja <b>teknistä kiinteistönhallintaa</b> Suomessa ja Virossa, mukaan lukien kriittiset kohteet kuten suomalainen lääkelaboratorio, läpäistyllä <b>Supon perusmuotoisella turvallisuusselvityksellä</b>.",
+about2:"Sitten tein sen, mitä teen aina järjestelmälle, jota en vielä täysin ymmärrä: purin sen osiin. <b>Tietojenkäsittely Haaga-Heliassa</b> — avoimen AMK:n polkuopinnot tehty 51 opintopisteellä ja 3,9 keskiarvolla, perusharjoittelu tehty, ja <b>keväällä 2027 alkaa Tradenomi (AMK) -tutkinto-ohjelma</b> Pasilan kampuksella. Seuraavaksi pilvi, verkot, Linux-palvelimet ja Python. Azure-perusteet jo suoritettu Kajaanin AMK:ssa.",
+about3:"Varhainen sähköalan koulutukseni tarkoittaa, että <b>viihdyn sähköjärjestelmien lähellä ja luen teknisiä ja sähköpiirustuksia</b> sujuvasti. En ole luvanvarainen sähköasentaja enkä pyri sellaiseksi — mutta puhun niiden kieltä, jotka ovat.",
+about4:"En etsi tiettyä lokeroa. Etsin seuraavaa vaikeaa ongelmaa hyvien ihmisten ympäröimänä — <b>missä vain, milloin vain</b>. Jos se liittyy järjestelmiin, infrastruktuuriin, käyttöön tai jonkin sellaisen rakentamiseen, jota ei eilen ollut, olen kiinnostunut.",
+h_exp:"Kokemus // tehtävälogi",h_proj:"Projektit // käyttöön otetut yksiköt",h_skills:"Taidot // varustus",h_langs:"Kielet // viestikanavat",
+h_offline:"Offline-tila // ihminen",offline_intro:"Järjestelmät toimivat paremmin, kun operaattori latautuu. Täältä lataus tulee.",
+h_contact:"Yhteys // avoin kanava",contact_big:"Onko vaikea<br>ongelma? <span class='hl'>Lähetä se.</span>",
+contact_txt:"Uudet haasteet tervetulleita — järjestelmät, infrastruktuuri, käyttö, rakentaminen. Missä vain, milloin vain. Nopein reitti on LinkedIn; koodi asuu GitHubissa.",
+foot:"KÄSIN RAKENNETTU · EI MALLIA · <a href='#/home'>UUDELLEENSYNTY ↑</a>",
+term:[["$ whoami","joel-erik vatter — rakentaja-operaattori, helsinki"],["$ cat /etc/mission","avoin uusille haasteille. missä vain. milloin vain."],["$ systemctl status career","● active (upgrading) — tutkinto alkaa 2027"],["$ ./deploy --fear=none --coffee=black","valmis kun sinäkin."]],
+jobs:[["2025 — NYT","Linux- ja Python-infrastruktuuriprojektit","TurvaVärav / itsenäinen · Helsinki","Ubuntu-pilvipalvelimien käyttöönotto ja ylläpito: SSH-kovennus, palomuurisäännöt, palveluvalvonta. Python-automaatio, PostgreSQL-taustat, webhook-API:t, Git-julkaisut. TurvaVäravin perustaja."],
+["2022 — 2025","Työnjohtaja","Jussike Oy · Suomi","Teknisten tiimien päivittäisen toiminnan johtaminen rakennus- ja kriittisillä kohteilla. Resurssien, aikataulujen ja aliurakoitsijoiden koordinointi tiukalla turvallisuusvaatimuksella."],
+["2019 — 2020","Tekninen koordinaattori / työnjohtaja","VatterTMI · Suomi","Tekniset tehtävät, resurssisuunnittelu ja työmaakoordinointi, mukaan lukien aliurakointi kriittisissä kohteissa. Sujuva toteutus tiukoilla määräajoilla."],
+["2012 — 2016","Aluepäällikkö, tekninen ylläpito","Hoolekandeteenused AS · Viro","Noin 7 000 m² tekninen ylläpito kuudessa toimipisteessä: urakoitsijat, huoltoaikataulut, tekninen dokumentaatio, toimintavarmuus ja turvallisuus."],
+["2026 — 2028","Tradenomi (AMK), tietojenkäsittely","Haaga-Helia AMK · Pasilan kampus","Avoimen väylän polkuopinnot tehty 2026 (51 op, ka 3,9); tutkinto-ohjelma keväästä 2027. Pilvi, verkot, Linux-palvelimet, Python, kyberturva — valmistuminen keväällä 2028."]],
+cards:[["UNIT-01","Telegram AI -botti","Henkilökohtainen avustajabotti kalenteri-integraatiolla ja tiedostopohjaisella muistilla. Turvatarkastettu ja kovennettu käyttäjälistalla, salaisuuksien vaihdolla ja turvallisella virhekäsittelyllä.","Python · API:t · Turva"],
+["UNIT-02","API-testausautomaatio","Automatisoitu REST API -testauskehys Pythonilla ja Requestsilla, rakennettu luotettavuuteen ja CI/CD-integraatioon.","Python · QA · CI/CD"],
+["UNIT-03","Python-toturvatyökalut","Työkalupakki verkkosovellusten haavoittuvuuksien skannaukseen ja analyysiin — rakennettu oppimaan, miten hyökkäykset oikeasti toimivat.","Python · Kyberturva"],
+["UNIT-04","Kotipalvelinlabra","Itse isännöidyt Linux-palvelut kotona: testialue, jossa uudet työkalut todistavat itsensä ennen tuotantoa.","Linux · Verkko"],
+["UNIT-05","vatter.fi","Tämä sivusto. Käsin rakennettu matrix-portfolio: hash-reititetyt alasivut, numerosaade, kirjoittuva sisältö, kolme kieltä. Ei mallia, ei kehystä.","HTML · CSS · JS"],
+["UNIT-06","Verkkoskraperi ja automaatio","Automatisoitu verkkokaupan tuoteskraperi Pythonilla ja BeautifulSoupilla sekä valuutta- ja dataputkiautomaatioita.","Python · Data"]],
+skills:["Linux (Ubuntu/Debian)","Bash & SSH","Python","Git","TCP/IP & DNS","Azure-perusteet","Laitteistovianetsintä","Strukturoitu kaapelointi","Piirustusten luku","Kiinteistöjen käyttö","Työnjohto","Aliurakoitsijoiden koordinointi","Turvallisuusvaatimukset","Kulunvalvonta","PostgreSQL","REST-API:t","Automaatio","Projektikoordinointi","Dokumentaatio","Rauhallinen paineessa"],
+langnames:[["Viro","äidinkieli",100],["Suomi","ammatillinen työkieli",85],["Venäjä","ammatillinen työkieli",80],["Englanti","työkieli, kehittyy",60]],
+off:[["CH-01","🎸 Rock & metal","Musiikkia rockista ylöspäin — vanhan koulukunnan metal ytimessä: Ozzy Osbourne, Dio, Accept. Mitä kovempi riffi, sitä selkeämpi pää.","rakentamisen ääniraita"],
+["CH-02","🤘 Festivaalit","Masters of Rock, Kilkim Žaibu ja missä vahvistimet pinotaan korkealle. Mutaa, kitaroita ja kymmenentuhatta ihmistä laulamassa samaa riviä.","vuotuinen pyhiinvaellus"],
+["CH-03","✈️ Matkailu","Thaimaa, Malesia, Espanja, Norja — ja lista kasvaa. Uudet paikat ovat vain järjestelmiä, joita ei ole vielä kartoitettu.","kartta latautuu"],
+["CH-04","🌲 Luonto & pyöräily","Metsäpolut ja pitkät lenkit. Ei ilmoituksia, ei kojelautoja — vain jalat, keuhkot ja seuraava mäki.","analoginen tila"],
+["CH-05","🎬 Elokuvat","Toimintaa ja trillereitä hampailla. Pulp Fiction pysyy kaikkien aikojen listalla — musta huumori mukana, tietenkin.","musta huumori: päällä"],
+["CH-06","🛠️ Rakenna itse","Kotipalvelin, botit, automaatio, tämä sivusto. Jos sen voi rakentaa, valmiina ostaminen tuntuu huijaukselta.","oletusasetus"]]},
+et:{online:"ONLINE",sub:"Ehitan süsteeme — <b>ehitusobjekte, kinnisvara käitamist, Linuxi servereid, automaatikat</b>. Kaks aastakümmet keeruliste asjade tööle panemist füüsilises maailmas, nüüd ühendan end IT-ga. <span class='hl'>Avatud uutele väljakutsetele. Ükskõik kus. Ükskõik millal.</span>",
+cta_projects:"PROJEKTIDESSE →",cta_who:"KES MA OLEN?",telemetry:"Telemeetria",t_ects:"Ainepunkte tehtud",t_degree:"Tutkinto programm",t_langs:"Keeled",t_clear:"Taustakontroll",t_mode:"Väljakutserežiim",
+h_about:"Minust // tegelase leht",
+about1:"Klass: <b>ehitaja-operaator</b>. Päritolu: Eesti. Baas: Helsingi. Aastaid seal, kus taristu on füüsiline ja halastamatu — <b>ehituse töödejuhatajana</b> ja <b>tehnilises kinnisvarahalduses</b> Soomes ja Eestis, sealhulgas kriitilised objektid nagu Soome ravimilabor, läbitud <b>Supo taustakontrolliga</b>.",
+about2:"Siis tegin seda, mida teen alati süsteemiga, millest ma veel täielikult aru ei saa: võtsin selle lahti. <b>Infotehnoloogia Haaga-Helias</b> — avatud AMK polkuopinnot tehtud 51 ainepunkti ja 3,9 keskmisega, perusharjoittelu tehtud, ja <b>kevadest 2027 täis Tradenomi (AMK) tutkinto programm</b> tietojenkäsittely erialal Pasila kampuses. Järgmisena pilv, võrgud, Linuxi serverid ja Python. Azure põhitõed juba Kajaani AMK-s läbitud.",
+about3:"Varajane elektriõpe tähendab, et <b>tunnen end elektrisüsteemide lähedal kindlalt ja loen tehnilisi ning elektrijooniseid</b> sujuvalt. Pole litsentseeritud elektrik ega püüa selleks saada — aga räägin nende keelt, kes on.",
+about4:"Ma ei otsi konkreetset kasti. Otsin järgmist rasket probleemi heade inimeste keskel — <b>ükskõik kus, ükskõik millal</b>. Kui see puudutab süsteeme, taristut, käitamist või millegi ehitamist, mida eile polnud, olen huvitatud.",
+h_exp:"Kogemus // missioonilogi",h_proj:"Projektid // kasutusele võetud üksused",h_skills:"Oskused // varustus",h_langs:"Keeled // sidekanalid",
+h_offline:"Offline režiim // inimene",offline_intro:"Süsteemid töötavad paremini, kui operaator laeb. Siit see laeng tuleb.",
+h_contact:"Kontakt // avatud kanal",contact_big:"On raske<br>probleem? <span class='hl'>Saada see.</span>",
+contact_txt:"Uued väljakutsed teretulnud — süsteemid, taristu, käitamine, ehitamine. Ükskõik kus, ükskõik millal. Kiireim tee on LinkedIn; kood elab GitHubis.",
+foot:"KÄSITSI EHITATUD · ILMA MALLITA · <a href='#/home'>TAASSÜND ↑</a>",
+term:[["$ whoami","joel-erik vatter — ehitaja-operaator, helsingi"],["$ cat /etc/mission","avatud uutele väljakutsetele. ükskõik kus. ükskõik millal."],["$ systemctl status career","● active (upgrading) — tutkinto algab 2027"],["$ ./deploy --fear=none --coffee=black","valmis, kui sina oled."]],
+jobs:[["2025 — PRAEGU","Linuxi ja Pythoni taristuprojektid","TurvaVärav / iseseisev · Helsingi","Ubuntu pilveserverite kasutuselevõtt ja haldus: SSH kõvendamine, tulemüüri reeglid, teenuste seire. Pythoni automaatika, PostgreSQL taustad, webhook API-d, Git väljalasked. TurvaVärava asutaja."],
+["2022 — 2025","Työnjohtaja (töödejuhataja)","Jussike Oy · Soome","Tehniliste meeskondade igapäevase töö juhtimine ehitus- ja kriitilistel objektidel. Ressursside, ajakavade ja alltöövõtjate koordineerimine range ohutusnõudega."],
+["2019 — 2020","Tehniline koordinaator / töödejuhataja","VatterTMI · Soome","Tehnilised ülesanded, ressursiplaneerimine ja objektikoordineerimine, sealhulgas alltöövõtt kriitilistel objektidel. Sujuv teostus kitsaste tähtaegadega."],
+["2012 — 2016","Piirkonnajuht, tehniline hooldus","Hoolekandeteenused AS · Eesti","~7000 m² tehniline hooldus kuues asukohas: töövõtjad, hooldusgraafikud, tehniline dokumentatsioon, töökindlus ja ohutus."],
+["2026 — 2028","Tradenomi (AMK), infotehnoloogia","Haaga-Helia AMK · Pasila kampus","Avatud väylä polkuopinnot tehtud 2026 (51 ECTS, keskmine 3,9); tutkinto programm kevadest 2027. Pilv, võrgud, Linuxi serverid, Python, küberturve — lõpetamine kevadel 2028."]],
+cards:[["UNIT-01","Telegram AI Bot","Isiklik abibot kalendri integratsiooni ja failipõhise mäluga. Turvaülevaadatud ja kõvendatud kasutajate lubade nimekirja, saladuste vahetuse ja turvalise veakäsitlusega.","Python · API-d · Turve"],
+["UNIT-02","API Test Automation","Automatiseeritud REST API testimisraamistik Pythoni ja Requestsiga, ehitatud töökindluse ja CI/CD integratsiooni jaoks.","Python · QA · CI/CD"],
+["UNIT-03","Python Security Tools","Tööriistakomplekt veebirakenduste haavatavuste skannimiseks ja analüüsimiseks — ehitatud õppimaks, kuidas rünnakud tegelikult töötavad.","Python · Küberturve"],
+["UNIT-04","Koduserveri labor","Ise majutatud Linuxi teenused kodus: testiala, kus uued tööriistad tõestavad end enne tootmist.","Linux · Võrgud"],
+["UNIT-05","vatter.fi","See leht. Käsitsi ehitatud matrix-portfoolio: hash-marsruuditud alamlehed, numbri sadu, trükitav sisu, kolm keelt. Ilma mallita, ilma raamistikuta.","HTML · CSS · JS"],
+["UNIT-06","Veebikaapija ja automaatika","Automatiseeritud e-kaubanduse toodete kaapija Pythoni ja BeautifulSoupiga ning valuuta- ja andmetorude automaatikad.","Python · Andmed"]],
+skills:["Linux (Ubuntu/Debian)","Bash & SSH","Python","Git","TCP/IP & DNS","Azure põhitõed","Riistvara tõrkeotsing","Struktureeritud kaabeldus","Jooniste lugemine","Kinnisvara käitamine","Töödejuhataja","Alltöövõtjate koordineerimine","Ohutusnõuded","Ligipääsukontroll","PostgreSQL","REST API-d","Automaatika","Projektikoordineerimine","Dokumentatsioon","Rahulik surve all"],
+langnames:[["Eesti","emakeel",100],["Soome","professionaalne töökeel",85],["Vene","professionaalne töökeel",80],["Inglise","töökeel, areneb",60]],
+off:[["CH-01","🎸 Rock & metal","Muusika rockist ülespoole — vanakooli metal tuumas: Ozzy Osbourne, Dio, Accept. Mida kõvem riff, seda selgem pea.","ehitamise heliriba"],
+["CH-02","🤘 Festivalid","Masters of Rock, Kilkim Žaibu ja kus iganes võimud kõrgele laotakse. Muda, kitarrid ja kümme tuhat inimest sama rida laulmas.","iga-aastane palverännak"],
+["CH-03","✈️ Reisimine","Tai, Malaisia, Hispaania, Norra — ja nimekiri kasvab. Uued kohad on lihtsalt süsteemid, mida pole veel kaardistatud.","kaart laeb veel"],
+["CH-04","🌲 Loodus & rattasõit","Metsarajad ja pikad sõidud. Ei teavitusi, ei armatuurlaudu — ainult jalad, kopsud ja järgmine mägi.","analoogrežiim"],
+["CH-05","🎬 Film","Märul ja thrillerid hammastega. Pulp Fiction jääb kõigi aegade nimekirja — must huumor kaasas, loomulikult.","must huumor: sees"],
+["CH-06","🛠️ Ehita ise","Koduserver, botid, automaatika, see veebileht. Kui seda saab ehitada, tundub valmiskujul ostmine petmisena.","vaikeseade"]]}
+};
+let lang=localStorage.getItem('vatter-lang')||'en';
+if(!T[lang])lang='en';
+const pages=['home','about','experience','projects','skills','offline','contact'];
+let typeTimers=[];
+function strip(html){const d=document.createElement('div');d.innerHTML=html;return d.textContent}
+function typeInto(el,html,speed=9){
+  const plain=strip(html);el.innerHTML='';let i=0;
+  const cur=document.createElement('span');cur.className='cursor';el.appendChild(cur);
+  const iv=setInterval(()=>{i+=2;el.firstChild?el.childNodes[0].textContent=plain.slice(0,i):el.insertBefore(document.createTextNode(plain.slice(0,i)),cur);
+    if(i>=plain.length){clearInterval(iv);el.innerHTML=html}},speed);
+  typeTimers.push(iv);
+}
+function render(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=t[el.dataset.i]||'');
+  document.getElementById('jobs').innerHTML=t.jobs.map(j=>
+    `<div class="job"><div class="when">${j[0]}</div><h3>${j[1]}</h3><div class="org">${j[2]}</div><p>${j[3]}</p></div>`).join('');
+  const card=c=>`<a class="card" href="https://github.com/joelvatter-commits" target="_blank" rel="noopener">
+    <div class="no">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><span class="tag">${c[3]}</span></a>`;
+  document.getElementById('cards').innerHTML=t.cards.map(card).join('');
+  document.getElementById('offcards').innerHTML=t.off.map(c=>
+    `<div class="card"><div class="no">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><span class="tag">${c[3]}</span></div>`).join('');
+  document.getElementById('skilltags').innerHTML=t.skills.map(s=>`<span>${s}</span>`).join('');
+  document.getElementById('langgrid').innerHTML=t.langnames.map(l=>
+    `<div class="hud lang"><b>${l[0]}</b> <small>· ${l[1]}</small><div class="bar"><div class="fill" data-w="${l[2]}"></div></div></div>`).join('');
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  bindCards();route(true);
+}
+function route(keep){
+  let p=(location.hash.replace('#/','')||'home').split('?')[0];
+  if(!pages.includes(p))p='home';
+  pages.forEach(x=>document.getElementById('page-'+x).classList.toggle('on',x===p));
+  document.querySelectorAll('nav a.tab').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  document.title='joel@vatter.fi — ~/'+p;
+  if(!keep)window.scrollTo({top:0});
+  typeTimers.forEach(clearInterval);typeTimers=[];
+  const t=T[lang];
+  document.querySelectorAll('#page-'+p+' [data-type]').forEach((el,i)=>
+    setTimeout(()=>typeInto(el,t[el.dataset.type]),i*650));
+  if(p==='home')runTerm();
+  requestAnimationFrame(observeAll);
+}
+addEventListener('hashchange',()=>route());
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{
+  lang=b.dataset.lang;localStorage.setItem('vatter-lang',lang);render()});
+
+// terminal
+let termRun=0;
+function runTerm(){
+  const term=document.getElementById('term');term.innerHTML='';const id=++termRun;
+  const lines=T[lang].term;let li=0;
+  (function next(){
+    if(id!==termRun)return;
+    if(li>=lines.length){term.innerHTML+='<span class="cursor"></span>';return}
+    const [cmd,out]=lines[li];
+    const p=document.createElement('span');p.className='p';term.appendChild(p);
+    let i=0;const iv=setInterval(()=>{p.textContent=cmd.slice(0,++i);
+      if(i>=cmd.length){clearInterval(iv);term.appendChild(document.createTextNode('\n'));
+        const o=document.createElement('span');o.className=li===2?'w':'o';o.textContent=out;
+        term.appendChild(o);term.appendChild(document.createTextNode('\n'));li++;
+        setTimeout(next,420)}},30);
+    typeTimers.push(iv);
+  })();
+}
+
+// clock
+const clock=document.getElementById('clock');
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Helsinki'}),1000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// number rain
+const cv=document.getElementById('rain'),ctx=cv.getContext('2d');let W,H,cols,drops;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.floor(W/18);
+  drops=Array.from({length:cols},()=>Math.random()*-70)}
+resize();addEventListener('resize',resize);
+setInterval(()=>{ctx.fillStyle='rgba(2,6,4,.13)';ctx.fillRect(0,0,W,H);ctx.font='15px monospace';
+  for(let i=0;i<cols;i++){const ch=String(Math.random()*10|0);
+    ctx.fillStyle=Math.random()>.93?'#c9f5d8':'#00ff41';
+    ctx.fillText(ch,i*18,drops[i]*18);
+    if(drops[i]*18>H&&Math.random()>.976)drops[i]=0;drops[i]++}},55);
+
+// reveal/counters/bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('vis');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;
+    const end=+el.dataset.count;let n=0;
+    const iv=setInterval(()=>{el.textContent=++n;if(n>=end)clearInterval(iv)},end>20?26:170)});
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+function observeAll(){document.querySelectorAll('.page.on .reveal,.page.on .job,.page.on .lang')
+  .forEach(el=>io.observe(el))}
+function bindCards(){document.querySelectorAll('.card').forEach(c=>c.onmousemove=e=>{
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+  c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})}
+render();
+</script>
+</body>
+</html>
